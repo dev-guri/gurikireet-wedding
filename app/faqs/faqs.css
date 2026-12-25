@@ -20,6 +20,7 @@
 .faq-date-note>time{font-size:22px;font-weight:500}
 .faq-date-note>span{font-size:16px;line-height:1.4;color:var(--muted)}
 .faq-date-note>.faq-date-signature{font-family:'Oooh Baby',cursive;font-size:21px;color:var(--accent);margin-top:6px}
+.faq-date-note>a{color:var(--accent);font-size:17px;border-bottom:1px solid var(--border)}
 .faq-group{padding:6px 0 32px;scroll-margin-top:calc(var(--header-offset) + 15px);transition:opacity .7s,transform .7s}
 .faq-group+.faq-group{padding-top:16px}
 .faq-group-heading{display:flex;align-items:center;gap:13px;margin:0 0 19px}

@@ -8,6 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:theme": "node scripts/check-theme.cjs",
+    "test:calendar": "node scripts/check-calendar.cjs",
+    "test:guest": "node scripts/check-guest-actions.cjs",
     "push": "bash scripts/push.sh",
     "prepare:assets": "node scripts/prepare-assets.cjs",
     "test:assets": "node scripts/check-assets.cjs"

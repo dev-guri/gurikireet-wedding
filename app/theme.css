@@ -4,6 +4,7 @@
 html,body{background:var(--paper)}
 .header-inner>.navigation{margin-left:auto}
 .header-controls{display:flex;align-items:center;gap:10px;margin-left:20px;flex-shrink:0}
+@media(min-width:768px) and (max-width:1000px){.header-controls{margin-left:12px}}
 .theme-toggle{display:grid;place-items:center;position:relative;width:36px;height:36px;flex-shrink:0;border:1px solid var(--border);border-radius:48% 52% 49% 51%;color:var(--ink);background:var(--paper);transition:rotate .25s,border-color .25s,background .25s}
 .theme-toggle:hover{rotate:-8deg;border-color:var(--accent)}
 .theme-toggle>svg{width:19px;height:19px;grid-area:1/1;transition:opacity .2s,transform .3s}

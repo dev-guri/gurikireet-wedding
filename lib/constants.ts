@@ -4,13 +4,12 @@ export const wedding = {
   guestArrival: '11:00 am',
   // Start of the wedding day in India, not a ceremony time.
   dayStartsAt: '2027-01-31T00:00:00+05:30',
-  // Venue details stay unpublished until the invitations are shared.
-  venue: { status: 'coming-soon', label: 'Coming soon' },
 };
 export const navigation = [
   { label: 'Home', href: '/' }, { label: 'Dress Code', href: '/dress-code' },
   { label: 'Our Story', href: '/our-story' }, { label: 'Events', href: '/events' },
-  { label: 'Gallery', href: '/gallery' }, { label: 'RSVP', href: '/rsvp' },
+  { label: 'Location', href: '/location' }, { label: 'Gallery', href: '/gallery' },
+  { label: 'RSVP', href: '/rsvp' },
 ];
 export type Shade = { name: string; hex: string };
 export type WeddingFunction = { id: string; number: string; title: string; navLabel?: string; subtitle: string; marginNote: string; panel: number; shades?: Shade[] };

@@ -1,4 +1,5 @@
 import { wedding } from './constants';
+import { celebrations, formatEventDate, venues } from './events';
 
 export type FaqItem = {
   id: string;
@@ -20,9 +21,10 @@ export const faqGroups: FaqGroup[] = [
     id: 'the-big-day', label: 'The big day', note: 'The when & the where.',
     items: [
       { id: 'wedding-date', question: 'When is the wedding?', paragraphs: [`Our wedding is on ${weddingDate}. We can’t wait to celebrate with you!`] },
-      { id: 'guest-arrival', question: 'What time should we arrive?', paragraphs: [`Please arrive at ${wedding.guestArrival} on ${weddingDate}.`] },
-      { id: 'wedding-venue', question: 'Where are we celebrating?', paragraphs: ['Coming soon! We’ll share the venue and location details soon.'] },
-      { id: 'valet-parking', question: 'Is parking available at the venue?', paragraphs: ['Yes, valet parking will be available at the wedding venue. Venue details are coming soon.'] },
+      { id: 'guest-arrival', question: 'What time should we arrive?', paragraphs: [`Please join us for the Anand Karaj at ${wedding.guestArrival} on ${weddingDate} at ${venues.anandKaraj.name}, ${venues.anandKaraj.area}. Lunch follows at ${venues.lunch.name}.`, 'The wedding morning begins with Sehra Bandi at 7:00 am; the Baraat departs at 8:00 am.'], link: { label: 'See the wedding day programme', href: '/events#wedding' } },
+      { id: 'wedding-venue', question: 'Where are we celebrating?', paragraphs: [`The Anand Karaj is at ${venues.anandKaraj.name}, ${venues.anandKaraj.address}.`, `Lunch follows at ${venues.lunch.name}, ${venues.lunch.address}. These are two separate venues.`], link: { label: 'Venues & directions', href: '/location' } },
+      { id: 'celebration-schedule', question: 'When are the other celebrations?', paragraphs: celebrations.filter(event => event.id !== 'wedding').map(event => `${event.shortName}: ${formatEventDate(event.date)}, ${event.time} at ${venues[event.venue].name}, ${venues[event.venue].area}.${event.followedBy ? ` ${event.followedBy}.` : ''}`), link: { label: 'Explore the full schedule', href: '/events' } },
+      { id: 'valet-parking', question: 'Is parking available at the venue?', paragraphs: [`Yes, valet parking will be available at ${venues.lunch.name}, our wedding lunch venue.`], link: { label: 'Find the lunch venue', href: '/location#lunch' } },
     ],
   },
   {
@@ -38,7 +40,7 @@ export const faqGroups: FaqGroup[] = [
   {
     id: 'the-little-things', label: 'The little things', note: 'For the memories we’ll make.',
     items: [
-      { id: 'how-to-rsvp', question: 'How do I RSVP?', paragraphs: ['Please confirm your attendance with us by WhatsApp or a call. We’d love to know you’re joining us!'] },
+      { id: 'how-to-rsvp', question: 'How do I RSVP?', paragraphs: ['Please confirm your attendance with our family by WhatsApp or a call. The family’s contact details are on your invitation. We’d love to know you’re joining us!'], link: { label: 'A little RSVP', href: '/rsvp' } },
       { id: 'wedding-hashtag', question: 'What is your wedding hashtag?', paragraphs: [`It’s ${wedding.hashtag}! Use it when sharing your celebration photos and favourite moments, so our memories can live together.`] },
       { id: 'our-story', question: 'Where can I read your story?', paragraphs: ['From our first hello to our roka, we’ve put a few of our favourite memories into a little illustrated story.'], link: { label: 'Read our little story', href: '/our-story' } },
     ],

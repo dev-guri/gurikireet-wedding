@@ -52,25 +52,33 @@
 .landing-section-heading{text-align:center;margin-bottom:34px}
 .landing-section-heading h2{margin:12px 0}
 .landing-section-heading p{font-size:18px;color:var(--muted);margin:0}
-.landing-function-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.landing-function-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .landing-function-card{position:relative;display:flex;flex-direction:column;align-items:center;padding:30px 12px 22px;text-align:center;border:1px solid var(--border);border-radius:48% 52% 12px 12px/13px 16px 12px 12px;transition:transform .3s,border-color .3s,box-shadow .3s;background:#fff}
 .landing-function-card:hover{transform:translateY(-6px) rotate(-1deg);border-color:#b49a55;box-shadow:0 9px 20px #3e302508}
 .landing-function-number{position:absolute;left:16px;top:15px;font-size:14px;color:#ac9d85;rotate:-9deg}
 .landing-function-card>svg{margin:4px 0 12px;transition:rotate .3s}
 .landing-function-card:hover>svg{rotate:7deg}
 .landing-function-card h3{font-size:27px;margin:0 0 5px;line-height:1.2}
+.landing-function-date{display:flex;flex-direction:column;gap:2px;color:var(--accent);font-size:18px;margin:4px 0 11px;line-height:1.3}
+.landing-function-date>span{font-size:16px}
 .landing-function-card p{font-size:16px;color:var(--muted);margin:0 0 21px;flex:1}
+.landing-celebration-links{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 30px;margin-top:28px}
 .landing-function-link{font-size:16px;border-bottom:1px solid #cfc4b1;padding-bottom:3px}
 .landing-function-link i{font-style:normal;margin-left:7px}
 .landing-function-haldi:hover{border-color:#7faacf}
 .landing-function-mehndi:hover{border-color:#eb8850}
-.landing-venue{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:32px;align-items:center;padding:36px 30px;border:1px solid var(--border);border-radius:18px;position:relative}
+.landing-venue{display:grid;grid-template-columns:110px minmax(0,1fr);gap:32px;align-items:center;padding:36px 30px;border:1px solid var(--border);border-radius:18px;position:relative}
 .landing-venue-art{text-align:center}
 .landing-venue-art>svg{margin:0 auto 9px}
 .landing-venue-art .landing-small-note{display:block;rotate:-7deg}
 .landing-venue-copy h2{font-size:38px;margin:6px 0 12px}
 .landing-venue-copy address{font-style:normal;font-size:18px;line-height:1.5;max-width:430px;color:#726e65}
 .landing-venue-date{margin:12px 0 0;color:#8a7755;font-size:18px}
+.landing-wedding-places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:21px 0}
+.landing-wedding-places>div>span{font-size:16px;color:var(--accent)}
+.landing-wedding-places h3{font-size:25px;line-height:1.25;margin:7px 0 4px;font-weight:500}
+.landing-wedding-places p{font-size:17px;color:var(--muted);margin:0}
+.landing-venue-copy>.landing-text-link{margin-top:18px}
 .landing-directions{font-size:18px;white-space:nowrap;padding:9px 20px}
 .landing-share{display:flex;align-items:center;flex-direction:column;text-align:center;padding:80px 20px 55px}
 .landing-share>.doodle-heart{width:24px;height:32px;rotate:12deg}
@@ -79,9 +87,12 @@
 .landing-share>p{font-size:18px;color:var(--muted);max-width:390px;margin:23px 0 13px}
 .landing-copy-tag{min-height:37px}
 .landing-copy-message{display:block;font-size:16px;margin-top:8px;color:#8a7755}
+.landing-share-actions{display:flex;align-items:flex-start;justify-content:center;flex-wrap:wrap;gap:18px 28px;margin-top:8px;max-width:100%}
+.landing-share-actions>.landing-copy-tag{padding-top:8px}
+.wedding-share-control{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%}
 .landing-sign-off{font-family:'Oooh Baby',cursive;font-size:26px;margin-top:36px;color:#8a7755;rotate:-3deg}
 .landing-home [data-reveal]{transition:opacity .8s,transform .8s}
-@media(min-width:768px) and (max-width:1000px){.landing-hero-copy{padding-left:0}.landing-hero{gap:8px}.landing-story{gap:40px;padding-left:10px;padding-right:10px}.landing-function-grid{gap:12px}.landing-function-card{padding-left:8px;padding-right:8px}.landing-function-card p{font-size:15px}.landing-countdown{gap:18px}.landing-countdown-heading h2{font-size:21px}.landing-venue{grid-template-columns:85px 1fr;gap:22px}.landing-directions{grid-column:2;justify-self:start}.landing-venue-art{grid-row:1/3}}
+@media(min-width:768px) and (max-width:1000px){.landing-hero-copy{padding-left:0}.landing-hero{gap:8px}.landing-story{gap:40px;padding-left:10px;padding-right:10px}.landing-function-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.landing-function-card{padding-left:8px;padding-right:8px}.landing-function-card p{font-size:15px}.landing-countdown{gap:18px}.landing-countdown-heading h2{font-size:21px}.landing-venue{grid-template-columns:85px 1fr;gap:22px}.landing-directions{grid-column:2;justify-self:start}.landing-venue-art{grid-row:1/3}}
 @media(max-width:767px){
  .landing-home{padding:0 22px}
  .landing-hero{grid-template-columns:1fr;gap:16px;padding:38px 0 26px;min-height:0;text-align:center}
@@ -126,6 +137,10 @@
  .landing-function-card>svg{width:68px;height:65px;margin-bottom:11px}
  .landing-function-card h3{font-size:25px}
  .landing-function-card p{font-size:15px;margin-bottom:17px;max-width:135px}
+ .landing-function-date{font-size:18px;margin-bottom:9px}
+ .landing-function-date>span{font-size:15px}
+ .landing-function-card:last-child{grid-column:1/-1;width:calc((100% - 13px)/2);justify-self:center}
+ .landing-celebration-links{gap:15px;margin-top:24px;flex-direction:column;align-items:center}
  .landing-function-link{font-size:15px}
  .landing-function-number{left:12px;top:10px;font-size:13px}
  .landing-venue{grid-template-columns:1fr;padding:27px 22px;gap:20px;text-align:center}
@@ -133,11 +148,14 @@
  .landing-venue-copy h2{font-size:35px;margin:10px 0 14px}
  .landing-venue-copy address{font-size:17px;max-width:340px;margin:auto}
  .landing-venue-date{font-size:17px;margin-top:16px}
+ .landing-wedding-places{grid-template-columns:1fr;gap:22px;margin:20px 0}
+ .landing-wedding-places h3{font-size:24px}
  .landing-directions{justify-self:center;font-size:17px}
  .landing-share{padding:48px 4px 36px}
  .landing-share h2{font-size:30px;max-width:300px;line-height:1.3;margin-bottom:22px}
  .landing-share>.wedding-hashtag{font-size:28px}
  .landing-share>p{font-size:17px;max-width:310px}
+ .landing-share-actions{flex-direction:column;align-items:center;gap:18px}
  .landing-sign-off{font-size:24px;margin-top:30px}
 }
 @media(max-width:360px){.landing-home{padding:0 16px}.landing-countdown{gap:20px}.landing-countdown-heading h2{font-size:20px}.landing-function-card h3{font-size:23px}}

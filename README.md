@@ -14,6 +14,8 @@ yarn dev
 yarn build
 yarn typecheck
 yarn test:theme
+yarn test:calendar
+yarn test:guest
 yarn test:assets
 ```
 
@@ -27,13 +29,34 @@ The development preview uses `.next-dev`; production builds use `.next`.
 - `/gallery`: three photo previews linking to the Drive album and films; large
   media stays on Drive and is not embedded or downloaded on page load.
 - `/faqs`: confirmed guest details with one answer open across all topics.
-- `/events`, `/rsvp`, `/location`: Coming Soon placeholders.
+- `/events`: the confirmed 28–31 January 2027 programme, with outfit links,
+  Add to Calendar downloads and a separate wedding-morning timeline.
+- `/location`: ceremony, lunch, engagement and residence addresses with directions.
+- `/rsvp`: confirm by WhatsApp or call, using the contacts on the printed invitation.
 
 Shared Header/Footer live in `app/layout.tsx`. Names, wedding date, navigation,
 function palettes and outfits are in `lib/constants.ts`; story, FAQ and gallery
-content have their own files in `lib/`. Venue and location remain unpublished;
-there are no public addresses or directions links. Raw chats, original private
-photographs and public contact numbers are not included.
+content have their own files in `lib/`. Confirmed event dates, timings and venues
+live in `lib/events.ts`. Anand Karaj is at Gurudwara Shri Singh Sabha; lunch follows
+at Majestic Crown Banquet. Directions open Google Maps without an embedded map.
+The groom's residence is shared for the home functions; the bride's home address,
+raw chats, original private photographs and contact numbers are not published.
+
+The main menu includes Location on desktop and mobile. Wedding summaries and
+the wedding calendar entry highlight the Anand Karaj at 11:00 am; the 7:00 am
+Sehra Bandi and 8:00 am Baraat departure remain in the detailed programme.
+Each `/events/[eventId]/calendar.ics` file is generated statically from the same
+event data, with an explicit UTC start for the India time. Confirmed venues and
+outfit notes are included; unconfirmed end times are omitted. No calendar service,
+tracking script or client-side calendar package is required.
+
+Guests can also save all five celebrations from `/events/schedule.ics`. Event IDs
+match the individual downloads. The Events page has a print layout with full
+venue addresses and outfit notes, including when printing from dark mode.
+Location cards offer Copy address with a selectable fallback if clipboard access
+is unavailable. Home's Share our wedding button opens native sharing when
+available, otherwise copies the current site's home URL or offers manual copying.
+Sharing uses the live origin, without query parameters or page hashes.
 
 ## Assets and performance
 

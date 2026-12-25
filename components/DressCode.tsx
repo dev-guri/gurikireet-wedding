@@ -1,11 +1,13 @@
 'use client';
 import { useState, type CSSProperties } from 'react';
+import Link from 'next/link';
 import DoodleHeart from './DoodleHeart';
 import CoupleArt from './CoupleArt';
 import JaggoArt from './JaggoArt';
 import Hashtag from './Hashtag';
 import ShadePicker from './ShadePicker';
 import { functions, jaggoOutfits, type WeddingFunction } from '@/lib/constants';
+import { celebrations, shortEventDate } from '@/lib/events';
 
 const notes: Record<string, string[]> = {
   western: ['Look good', 'Feel good', 'Celebrate', 'with us'],
@@ -19,8 +21,10 @@ function OutfitCard({ event }: { event: WeddingFunction }) {
   const [him, setHim] = useState(0);
   const [her, setHer] = useState(0);
   const accent = event.shades?.[shade].hex ?? '#C84B4B';
+  const celebration = celebrations.find(item => item.dressCode?.id === event.id);
   return <article id={event.id} data-reveal className={`outfit-card ${event.id === 'western' ? 'western-card' : ''}`} style={{ '--card-accent': accent } as CSSProperties}>
     <div className="card-heading"><span className="event-number">{event.number}<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M48 10C25-2 1 11 5 33S27 61 45 47S63 17 46 8" /></svg></span><div><h2>{event.title}</h2><p>{event.subtitle}</p></div><DoodleHeart className="card-heart" /></div>
+    {celebration && <Link className="outfit-event-details" href={`/events#${celebration.id}`}><time dateTime={celebration.startsAt}>{shortEventDate(celebration.date)} · {celebration.time}</time><span>Event details ↗</span></Link>}
     <div className="fashion-portrait"><span className="margin-note" aria-hidden="true">{event.marginNote}<svg viewBox="0 0 80 60"><path d="M5 5Q15 42 66 39M55 29L68 39L55 49" /></svg></span>{event.id === 'jaggo' ? <JaggoArt him={him} her={her} /> : <CoupleArt panel={event.panel} shade={shade} label={`${event.title}: full-length hand-drawn couple${event.shades ? `, both wearing ${event.shades[shade].name}` : ''}`} />}<div className="handwritten-note" aria-hidden="true">{notes[event.id].map(line => <span key={line}>{line}</span>)}<DoodleHeart /></div></div>
     <div className="outfit-controls">
       {event.shades && <ShadePicker id={event.id} title={event.title} shades={event.shades} selected={shade} onChange={setShade} />}

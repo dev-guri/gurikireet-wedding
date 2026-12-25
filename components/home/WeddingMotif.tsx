@@ -5,5 +5,6 @@ export default function WeddingMotif({ kind }: { kind: string }) {
     {kind === 'mehndi' && <><path d="M34 78q-3-11-11-23-7-14-1-16 5-1 12 11V20q0-10 6-9 5 0 5 10v22-31q1-10 6-8 5 0 5 9v30-25q1-9 6-7 5 0 5 9v28-17q1-8 6-6 4 1 4 9v21q0 18-10 24z" /><circle cx="52" cy="59" r="10" stroke="#D3662C" /><path d="M52 45v28m-14-14h28M42 49l20 20m0-20L42 69M40 79h22" stroke="#D3662C" /></>}
     {kind === 'jaggo' && <><g transform="rotate(-17 50 50)"><path d="M22 33h56v34H22zM22 33l14 34 14-34 14 34 14-34M22 67l14-34 14 34 14-34 14 34" /><ellipse cx="22" cy="50" rx="6" ry="17" /><ellipse cx="78" cy="50" rx="6" ry="17" stroke="#B49A55" /><path d="M29 30q20-25 43 0" stroke="#B49A55" /></g><path d="M79 18v-9l9-2v9m-9 3c-7-4-9 5-2 4 2 0 2-2 2-4zm9-3c-7-4-9 5-2 4 2 0 2-2 2-4z" stroke="#C84B4B" /></>}
     {kind === 'venue' && <><path d="M12 79h76M20 79V31h60v48M15 31h70L50 16zM43 79V55h14v24M29 43h8v10h-8zm34 0h8v10h-8zM29 63h8v10h-8zm34 0h8v10h-8z" /><path d="M40 14l-3-9 9 4 4-8 5 8 9-4-4 9z" stroke="#B49A55" /></>}
+    {kind === 'wedding' && <><path d="M15 75h70M24 75V48m52 27V48M19 48h62M33 47V34q0-14 17-20 17 6 17 20v13M28 34h44M50 14V6m-5 4h10M42 75V56h16v19" /><path d="M15 75V32m0 0 11 4-11 4M76 20l4-6m4 12h7" stroke="#B49A55" /><path d="M80 45c-9-12-13 1 0 10 13-12 9-22 0-10z" stroke="#C84B4B" /></>}
   </svg>;
 }

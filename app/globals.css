@@ -53,7 +53,9 @@
 .wedding-hashtag>svg{position:absolute;bottom:1px;left:1%;width:98%;height:11px;pointer-events:none}
 .site-footer>.wedding-hashtag{margin:0 0 15px;font-size:23px}
 @media(max-width:767px){.wedding-hashtag{font-size:22px}.site-footer>.wedding-hashtag{font-size:22px}}
-@media(min-width:768px) and (max-width:1000px){.navigation{gap:18px;font-size:17px}.navigation .rsvp-link{padding:5px 16px;font-size:16px}}
+@media(min-width:768px) and (max-width:1000px){.header-inner{padding-left:20px;padding-right:20px}.navigation{gap:12px;font-size:16px;white-space:nowrap}.navigation .rsvp-link{padding:5px 12px;font-size:16px}}
+
+.navigation.open a:nth-child(7){animation-delay:.18s}
 
 /* A compact wedding emblem with a restrained editorial wordmark. */
 .wedding-brand{display:inline-flex;align-items:center;gap:9px;width:184px;height:54px;flex-shrink:0;vertical-align:middle}

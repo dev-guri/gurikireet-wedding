@@ -91,6 +91,9 @@ export default function PageMotion() {
     };
     const onMotionChange = () => { if (motion.matches) stopReveals(); };
     motion.addEventListener('change', onMotionChange);
+    // Printing must include cards below the screen, even when their reveal
+    // animations are paused and the guest has not scrolled to them yet.
+    window.addEventListener('beforeprint', stopReveals);
     let frame = 0;
     const update = () => {
       const height = document.documentElement.scrollHeight - window.innerHeight;
@@ -104,6 +107,7 @@ export default function PageMotion() {
     return () => {
       stopReveals();
       motion.removeEventListener('change', onMotionChange);
+      window.removeEventListener('beforeprint', stopReveals);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       cancelAnimationFrame(frame);
